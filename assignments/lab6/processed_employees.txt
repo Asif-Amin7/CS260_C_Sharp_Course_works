@@ -1,0 +1,14 @@
+PROCESSED EMPLOYEE REPORT
+=========================
+Criteria: More than 5 years of experience
+Each listed employee received one 10% salary increase.
+
+John Doe - IT Department - $60,500.00 - 8 years experience
+Alice Brown - Finance Department - $60,500.00 - 7 years experience
+Michael Chen - Engineering Department - $82,500.00 - 10 years experience
+Sarah Wilson - Marketing Department - $52,800.00 - 6 years experience
+
+SALARY SUMMARY FOR LISTED EMPLOYEES
+Total Employees: 4
+Total Salary: $256,300.00
+Average Salary: $64,075.00

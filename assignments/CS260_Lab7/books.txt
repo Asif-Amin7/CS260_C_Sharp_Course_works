@@ -1,0 +1,4 @@
+9780131103627,The C Programming Language,Kernighan,1978,Programming,true
+9780201633610,Design Patterns,Gamma,1994,Software,false
+9780132350884,Clean Code,Robert Martin,2008,Programming,true
+9780135957059,The Pragmatic Programmer,David Thomas,2019,Software,true

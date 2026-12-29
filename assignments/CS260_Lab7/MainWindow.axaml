@@ -1,0 +1,76 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="LibraryBookApp.MainWindow"
+        Title="CS260 - Library Book Manager"
+        Width="940" Height="820" MinWidth="760" MinHeight="680">
+
+  <!-- Keep messages at the bottom while the main content can scroll. -->
+  <Grid RowDefinitions="*,Auto" Margin="18">
+    <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+      <StackPanel Spacing="12">
+        <TextBlock Text="Library Book Manager" FontSize="25" FontWeight="Bold" />
+
+        <TextBlock Text="Add a book" FontSize="18" FontWeight="Bold" />
+        <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto,Auto,Auto"
+              ColumnSpacing="12" RowSpacing="6">
+          <TextBlock Grid.Row="0" Grid.Column="0" Text="ISBN" />
+          <TextBlock Grid.Row="0" Grid.Column="1" Text="Title" />
+          <TextBlock Grid.Row="0" Grid.Column="2" Text="Author" />
+          <TextBox Grid.Row="1" Grid.Column="0" x:Name="IsbnInput" />
+          <TextBox Grid.Row="1" Grid.Column="1" x:Name="TitleInput" />
+          <TextBox Grid.Row="1" Grid.Column="2" x:Name="AuthorInput" />
+          <TextBlock Grid.Row="2" Grid.Column="0" Text="Year" />
+          <TextBlock Grid.Row="2" Grid.Column="1" Text="Genre" />
+          <TextBox Grid.Row="3" Grid.Column="0" x:Name="YearInput" />
+          <TextBox Grid.Row="3" Grid.Column="1" x:Name="GenreInput" />
+          <CheckBox Grid.Row="3" Grid.Column="2" x:Name="AvailabilityInput"
+                    Content="Available" IsChecked="True" />
+        </Grid>
+        <Button x:Name="AddButton" Content="Add Book" Click="AddBook_Click" />
+
+        <TextBlock Text="Search" FontSize="18" FontWeight="Bold" />
+        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto"
+              ColumnSpacing="12" RowSpacing="6">
+          <TextBlock Grid.Row="0" Grid.Column="0" Text="Title contains" />
+          <TextBlock Grid.Row="0" Grid.Column="1" Text="Author contains" />
+          <TextBox Grid.Row="1" Grid.Column="0" x:Name="SearchTitleInput" />
+          <TextBox Grid.Row="1" Grid.Column="1" x:Name="SearchAuthorInput" />
+        </Grid>
+        <Button x:Name="SearchButton" Content="Search" Click="Search_Click" />
+
+        <TextBlock Text="Filter" FontSize="18" FontWeight="Bold" />
+        <Grid ColumnDefinitions="*,*,*,*" RowDefinitions="Auto,Auto"
+              ColumnSpacing="12" RowSpacing="6">
+          <TextBlock Grid.Row="0" Grid.Column="0" Text="From year (optional)" />
+          <TextBlock Grid.Row="0" Grid.Column="1" Text="To year (optional)" />
+          <TextBlock Grid.Row="0" Grid.Column="2" Text="Genre (optional)" />
+          <TextBlock Grid.Row="0" Grid.Column="3" Text="Availability" />
+          <TextBox Grid.Row="1" Grid.Column="0" x:Name="FromYearInput" />
+          <TextBox Grid.Row="1" Grid.Column="1" x:Name="ToYearInput" />
+          <TextBox Grid.Row="1" Grid.Column="2" x:Name="FilterGenreInput" />
+          <ComboBox Grid.Row="1" Grid.Column="3" x:Name="FilterAvailabilityInput"
+                    SelectedIndex="0" HorizontalAlignment="Stretch">
+            <ComboBoxItem Content="All" />
+            <ComboBoxItem Content="Available" />
+            <ComboBoxItem Content="Not available" />
+          </ComboBox>
+        </Grid>
+        <StackPanel Orientation="Horizontal" Spacing="10">
+          <Button x:Name="FilterButton" Content="Filter" Click="Filter_Click" />
+          <Button x:Name="LoadButton" Content="Load" Click="Load_Click" />
+          <Button x:Name="SaveButton" Content="Save" Click="Save_Click" />
+        </StackPanel>
+
+        <TextBlock Text="Results" FontSize="18" FontWeight="Bold" />
+        <TextBox x:Name="ResultsOutput" IsReadOnly="True" AcceptsReturn="True"
+                 Height="205" TextWrapping="Wrap"
+                 Text="No books loaded."
+                 ScrollViewer.VerticalScrollBarVisibility="Auto" />
+      </StackPanel>
+    </ScrollViewer>
+
+    <!-- All validation messages and file errors appear here, not in the console. -->
+    <TextBlock Grid.Row="1" x:Name="MessageOutput" TextWrapping="Wrap"
+               MinHeight="32" Margin="0,12,0,0" />
+  </Grid>
+</Window>

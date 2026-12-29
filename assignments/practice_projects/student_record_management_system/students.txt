@@ -1,0 +1,5 @@
+101|Asif|Computer Science|85|90|95
+102|Maya|Business|72|78|75
+103|Omar|Mathematics|60|65|70
+104|Sara|Physics|95|92|93
+105|Noah|Computer Science|40|50|45
